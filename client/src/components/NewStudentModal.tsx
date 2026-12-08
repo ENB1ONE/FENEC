@@ -272,13 +272,12 @@ export const NewStudentModal: React.FC<NewStudentModalProps> = ({
         ? `/api/admin/students/${studentToEdit.id}`
         : '/api/admin/students';
 
-      // Use POST to avoid mobile Safari WebKit multipart PUT bugs.
-      // Send X-HTTP-Method-Override header for REST compatibility.
+      // Use POST for both create and update (backend accepts POST on /api/admin/students/{id})
+      // to avoid mobile Safari WebKit multipart PUT bugs and unnecessary custom CORS headers.
       const res = await fetch(apiUrl(endpoint), {
         method: 'POST',
         headers: {
-          Authorization: `Bearer ${token}`,
-          'X-HTTP-Method-Override': studentToEdit ? 'PUT' : 'POST'
+          Authorization: `Bearer ${token}`
         },
         body: formData
       });
